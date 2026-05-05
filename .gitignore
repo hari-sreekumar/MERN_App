@@ -1,11 +1,4 @@
-# Angular specific
-/dist/
-/out-tsc/
-/tmp/
-/coverage/
-/e2e/test-output/
-/.angular/
-.angular/
+
 
 # Node modules and dependency files
 /node_modules/
@@ -15,9 +8,6 @@
 # Environment files
 /.env
 
-# Angular CLI and build artefacts
-/.angular-cli.json
-/.ng/
 
 # TypeScript cache
 *.tsbuildinfo
