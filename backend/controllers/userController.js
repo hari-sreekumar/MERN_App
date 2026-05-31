@@ -47,7 +47,14 @@ const createUser = async (req, res) => {
             });
         }
 
-        res.status(201).json({ message: 'User created successfully' });
+        res.status(201).json({
+            message: 'User created successfully',
+            user: {
+                id: newUser._id.toString(),
+                username,
+                email,
+            },
+        });
     } catch (error) {
         res.status(500).json({ message: 'Error creating user', error: error.message });
     }
@@ -89,6 +96,7 @@ const updateUserPassword = async (req, res) => {
     }
 };
 
+
 // deleteUser
 const deleteUser = async (req, res) => {
     try {
@@ -102,11 +110,32 @@ const deleteUser = async (req, res) => {
     }
 };
 
+const loginUser = async (req, res) => {
+    const { email, password } = req.body;
+    try {
+        const user = await User.findOne({ email, password }).select('-password');
+        if (!user) {
+            return res.status(401).json({ message: 'Invalid email or password' });
+        }
+        res.json({
+            message: 'Login successful',
+            user: {
+                id: user._id.toString(),
+                username: user.username,
+                email: user.email,
+            },
+        });
+    } catch (error) {
+        res.status(500).json({ message: 'Error logging in' });
+    }
+};
+
 module.exports = {
     getAllUsers,
     getUserById,
     createUser,
     updateUser,
     updateUserPassword,
-    deleteUser
+    deleteUser,
+    loginUser
 };

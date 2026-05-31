@@ -1,6 +1,6 @@
 const express = require('express');
 const User = require('../models/User');
-const { createUser, getAllUsers, getUserById,updateUser,updateUserPassword,deleteUser } = require('../controllers/userController');
+const { createUser, getAllUsers, getUserById,updateUser,updateUserPassword,deleteUser, loginUser } = require('../controllers/userController');
 
 const router = express.Router();
 
@@ -21,5 +21,8 @@ router.put('/:id/password', updateUserPassword);
 
 // Delete user
 router.delete('/:id', deleteUser);
+
+// Login user
+router.post('/login', loginUser);
 
 module.exports = router;
